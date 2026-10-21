@@ -1,0 +1,7 @@
+{
+  "name": "g6_finalRequirement_MC_SD4A",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
