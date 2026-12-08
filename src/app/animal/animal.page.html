@@ -1,0 +1,56 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Animal Profiles</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div id="container">
+    <div id="welcome-header">
+      <h3>Welcome, {{ username }}!</h3>
+      <ion-button fill="outline" color="danger" size="small" (click)="logOut()">Log Out</ion-button>
+    </div>
+
+    <br>
+
+    <div id="add-animal-button">
+      <ion-button expand="full" color="primary" (click)="addAnimal()">Add Animal</ion-button>
+    </div>
+
+    <!-- Animal Cards Grid -->
+    <div class="animal-cards-container">
+      <div class="animal-card" *ngFor="let a of animals">
+
+        <!-- Image with fallback -->
+        <div class="image-wrapper">
+          <img *ngIf="a.image_path" class="animal-image" [src]="dataService.api + 'uploads/' + a.image_path"
+            alt="{{ a.breed }}" />
+          <div *ngIf="!a.image_path" class="no-image">No Image Available</div>
+        </div>
+        <!-- Card Content -->
+        <div class="card-content">
+          <div class="card-header">
+            <h4>{{ a.breed }}</h4>
+            <span class="animal-id">#{{ a.animal_id }}</span>
+          </div>
+          <div class="tags-row">
+            <span class="badge type-badge">{{ a.type }}</span>
+            <span class="badge sex-badge">{{ a.sex }}</span>
+          </div>
+          <p class="info-row"><strong>Primary Color:</strong> {{ a.primary_color }}</p>
+          <p class="info-row" *ngIf="a.unique_characteristics">
+            <strong>Characteristics:</strong> {{ a.unique_characteristics }}
+          </p>
+          <div class="button-holder">
+            <ion-button color="warning" expand="block" (click)="editAnimal(a.animal_id)">Update</ion-button>
+            <ion-button color="danger" expand="block" (click)="deleteAnimal(a.animal_id)">Delete</ion-button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Empty State -->
+    <div class="empty-state" *ngIf="animals.length === 0">
+      <p>No animal profiles found. Tap "+ Add Animal" to create one!</p>
+    </div>
+  </div>
+</ion-content>

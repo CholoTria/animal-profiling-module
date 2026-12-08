@@ -1,0 +1,48 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Delete Animal Profile</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div id="container">
+    <div id="input-box">
+
+      <ion-label>Animal Photo:</ion-label>
+      <div id="upload-image">
+        <div *ngIf="imagePreview" class="preview-container">
+          <img [src]="imagePreview" alt="Animal Preview" />
+        </div>
+        <div *ngIf="!imagePreview" class="no-image">
+          <p>No Image Available</p>
+        </div>
+      </div>
+
+      <div class="input-row">
+        <ion-label>Breed:</ion-label>
+        <ion-text>{{ animal.breed }}</ion-text>
+      </div>
+
+      <div class="input-row">
+        <ion-label>Type:</ion-label>
+        <ion-text>{{ animal.type }}</ion-text>
+      </div>
+
+      <div class="input-row">
+        <ion-label>Sex:</ion-label>
+        <ion-text>{{ animal.sex }}</ion-text>
+      </div>
+
+      <div class="input-row">
+        <ion-label>Primary Color:</ion-label>
+        <ion-text>{{ animal.primaryColor }}</ion-text>
+      </div>
+
+      <ion-label>Unique Characteristics:</ion-label>
+      <ion-text>{{ animal.uniqueCharacteristics }}</ion-text>
+
+      <ion-button expand="block" color="danger" (click)="deleteProfile()">Delete Profile</ion-button>
+      <ion-button expand="block" fill="outline" color="medium" (click)="cancel()">Cancel</ion-button>
+    </div>
+  </div>
+</ion-content>

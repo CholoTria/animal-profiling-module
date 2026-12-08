@@ -1,0 +1,149 @@
+#container {
+    padding: 16px 20px;
+}
+
+#welcome-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+#welcome-header h3 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+#add-animal-button {
+    width: 100%;
+    max-width: 200px;
+    margin: 16px 0;
+}
+
+/* Responsive Grid: Cards automatically wrap cleanly on Mobile and Desktop */
+.animal-cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    width: 100%;
+    margin-top: 12px;
+}
+
+/* Card Container */
+.animal-card {
+    display: flex;
+    flex-direction: column;
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--ion-card-background, #ffffff);
+    border: 1px solid var(--ion-color-light-shade, #e5e5e5);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.animal-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* Image */
+.image-wrapper {
+    width: 100%;
+    height: 250px;
+    background: var(--ion-color-light);
+    overflow: hidden;
+}
+
+.animal-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.no-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: var(--ion-color-medium);
+    font-size: 14px;
+}
+
+/* Card Content Details */
+.card-content {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.card-header h4 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.animal-id {
+    font-size: 13px;
+    color: var(--ion-color-medium);
+    font-weight: 500;
+}
+
+/* Badges */
+.tags-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.badge {
+    font-size: 12px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.type-badge {
+    background: #e0f2fe;
+    color: #0284c7;
+}
+
+.sex-badge {
+    background: #fdf2f8;
+    color: #db2777;
+}
+
+.info-row {
+    margin: 4px 0;
+    font-size: 14px;
+    color: var(--ion-color-dark, #333333);
+}
+
+/* Buttons */
+.button-holder {
+    display: flex;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 14px;
+}
+
+.button-holder ion-button {
+    flex: 1;
+    margin: 0;
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    color: var(--ion-color-medium);
+    padding: 40px 20px;
+}

@@ -1,0 +1,132 @@
+#container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+  padding: 24px 20px;
+  box-sizing: border-box;
+}
+
+#input-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  width: 100%;
+  max-width: 400px;
+  padding: 24px;
+
+  box-sizing: border-box;
+  border: 2px solid var(--ion-color-medium);
+  border-radius: 12px;
+}
+
+#input-box ion-label {
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+#input-box ion-input,
+#input-box ion-textarea {
+  width: 100%;
+}
+
+/* Image Upload Box */
+#upload-image {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 160px;
+  /* 1. Allows it to shrink to 160px when empty */
+  height: auto;
+  /* 2. Expands to the natural height of the image */
+  border: 2px dashed var(--ion-color-medium);
+  border-radius: 12px;
+  background: var(--ion-color-light);
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+#upload-image:hover {
+  border-color: var(--ion-color-primary);
+  background: var(--ion-color-light-shade);
+}
+
+.preview-container {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#upload-image img {
+  width: 100%;
+  height: auto;
+  max-height: 350px;
+  object-fit: contain;
+  display: block;
+}
+
+.remove-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.65);
+  color: #ffffff;
+  border: none;
+  font-size: 14px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.remove-btn:hover {
+  background: var(--ion-color-danger, #eb445a);
+  transform: scale(1.1);
+}
+
+.upload-placeholder {
+  text-align: center;
+  color: var(--ion-color-medium-shade);
+  padding: 16px;
+}
+
+.upload-placeholder p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Radio Group Alignment */
+ion-radio-group {
+  display: flex;
+  gap: 16px;
+}
+
+ion-radio-group ion-item {
+  --background: transparent;
+  --padding-start: 0;
+  --inner-padding-end: 0;
+  flex: 1;
+}
+
+ion-radio-group ion-radio {
+  margin-right: 8px;
+}
+
+/* Action Buttons */
+#input-box ion-button {
+  width: 100%;
+  margin: 4px 0 0;
+}

@@ -1,0 +1,34 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Register</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div id="container">
+    <h1>Create Your Account</h1>
+
+    <div id="input-box">
+
+      <ion-label>Username</ion-label>
+      <ion-input [(ngModel)]="user.username" placeholder="Enter your username" fill="outline"></ion-input>
+
+      <ion-label>Password</ion-label>
+      <ion-input [(ngModel)]="rawPassword" [type]="showPassword ? 'text' : 'password'" placeholder="Enter your password"
+        fill="outline"></ion-input>
+
+      <ion-label>Confirm Password</ion-label>
+      <ion-input [(ngModel)]="confirmPassword" [type]="showPassword ? 'text' : 'password'"
+        placeholder="Confirm your password" fill="outline"></ion-input>
+
+      <div id="show-password">
+        <input type="checkbox" id="togglePasswordCheckbox" (change)="showPassword = !showPassword">
+        <label for="togglePasswordCheckbox">Show Password</label>
+      </div>
+
+      <ion-button expand="block" (click)="register()">Register</ion-button>
+    </div>
+
+    <p id="login-text">Already have an account? <a (click)="goToLogin()" style="cursor: pointer;">Log In</a></p>
+  </div>
+</ion-content>

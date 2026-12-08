@@ -1,0 +1,73 @@
+#container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    padding: 24px 20px;
+    box-sizing: border-box;
+}
+
+#container h1 {
+    align-self: stretch;
+    text-align: center;
+    font-size: 24px;
+    margin: 10px 0 30px;
+}
+
+#input-box {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    width: 100%;
+    max-width: 400px;
+    padding: 24px;
+
+    box-sizing: border-box;
+    border: 2px solid var(--ion-color-medium);
+    border-radius: 12px;
+}
+
+#input-box ion-label {
+    font-weight: 500;
+}
+
+#input-box ion-input {
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+#show-password {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+
+    margin: 0 0 10px;
+}
+
+#show-password input {
+    margin: 0;
+}
+
+#show-password label {
+    font-size: 14px;
+}
+
+#input-box ion-button {
+    width: 100%;
+    margin: 0;
+}
+
+#login-text {
+    margin-top: 24px;
+    text-align: center;
+    color: var(--ion-color-medium);
+}
+
+#login-text a {
+    text-decoration: none;
+    color: var(--ion-color-primary);
+    font-weight: bold;
+}

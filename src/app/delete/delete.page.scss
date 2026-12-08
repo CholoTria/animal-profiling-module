@@ -1,0 +1,88 @@
+#container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    padding: 24px 20px;
+    box-sizing: border-box;
+}
+
+#input-box {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    width: 100%;
+    max-width: 400px;
+    padding: 24px;
+
+    box-sizing: border-box;
+    border: 2px solid var(--ion-color-medium);
+    border-radius: 12px;
+}
+
+#input-box ion-label {
+    font-weight: 500;
+    margin-top: 4px;
+}
+
+#input-box ion-button {
+    width: 100%;
+    margin: 4px 0 0;
+}
+
+.input-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start; // keeps label at top if text wraps
+    gap: 12px;
+    width: 100%;
+}
+
+.input-row ion-text {
+    text-align: right;
+    word-break: break-word;
+}
+
+#upload-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 160px;
+    /* 1. Allows it to shrink to 160px when empty */
+    height: auto;
+    /* 2. Expands to the natural height of the image */
+    border: 2px dashed var(--ion-color-medium);
+    border-radius: 12px;
+    background: var(--ion-color-light);
+    cursor: pointer;
+    overflow: hidden;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.preview-container {
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#upload-image img {
+    width: 100%;
+    height: auto;
+    max-height: 350px;
+    object-fit: contain;
+    display: block;
+}
+
+.no-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: var(--ion-color-medium);
+    font-size: 14px;
+}

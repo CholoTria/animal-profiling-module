@@ -1,20 +1,34 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-title>
-      Blank
+      Log In
     </ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
 
   <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+    <h1>Welcome to imPAWnd's Animal Profiling Module!</h1>
+
+    <div id="input-box">
+      <ion-label>Username</ion-label>
+      <ion-input [(ngModel)]="user.username" placeholder="Enter your username" fill="outline"></ion-input>
+
+      <ion-label>Password</ion-label>
+      <ion-input [(ngModel)]="user.password" [type]="showPassword ? 'text' : 'password'"
+        placeholder="Enter your password" fill="outline" autocomplete="off"></ion-input>
+
+      <div id="show-password">
+        <input type="checkbox" id="togglePasswordCheckbox" (change)="showPassword = !showPassword">
+        <label for="togglePasswordCheckbox">Show Password</label>
+      </div>
+
+      <ion-button expand="block" (click)="goToLogIn()">Log In</ion-button>
+    </div>
+
+    <p id="register-text">Don't have an account yet? <a (click)="goToRegister()" style="cursor: pointer;">Register</a>
+    </p>
+
   </div>
 </ion-content>
